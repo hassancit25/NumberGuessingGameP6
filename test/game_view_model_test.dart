@@ -24,7 +24,7 @@ void main() {
 
       expect(viewModel.state.status, GameStatus.won);
       expect(viewModel.state.attemptsUsed, 1);
-      expect(viewModel.state.remainingAttempts, 9);
+      expect(viewModel.state.remainingAttempts, 4);
       expect(viewModel.state.previousGuesses, [23]);
       expect(viewModel.state.feedback, 'You got it! The number was 23.');
     });
@@ -105,19 +105,21 @@ void main() {
       viewModel.submitGuess();
 
       expect(viewModel.state.attemptsUsed, 2);
-      expect(viewModel.state.remainingAttempts, 5);
+      expect(viewModel.state.remainingAttempts, 3);
     });
 
     test('losing condition reveals the secret and ends the game', () {
       final viewModel = createViewModel();
 
-      for (var guess = 1; guess <= 10; guess++) {
+      for (var guess = 1; guess <= 5; guess++) {
         viewModel.updateInput('$guess');
         viewModel.submitGuess();
       }
 
       expect(viewModel.state.status, GameStatus.lost);
       expect(viewModel.state.remainingAttempts, 0);
+      expect(viewModel.state.attemptsUsed, 5);
+      expect(viewModel.state.previousGuesses, [1, 2, 3, 4, 5]);
       expect(viewModel.state.feedback, 'Game over! The number was 23.');
     });
 
@@ -130,7 +132,7 @@ void main() {
 
       expect(viewModel.state.previousGuesses, isEmpty);
       expect(viewModel.state.attemptsUsed, 0);
-      expect(viewModel.state.remainingAttempts, 10);
+      expect(viewModel.state.remainingAttempts, 5);
       expect(viewModel.state.status, GameStatus.playing);
     });
 
@@ -141,6 +143,15 @@ void main() {
 
       expect(viewModel.state.difficulty, Difficulty.hard);
       expect(viewModel.state.remainingAttempts, 5);
+    });
+
+    test('every difficulty allows at most five attempts', () {
+      for (final difficulty in Difficulty.values) {
+        final viewModel = createViewModel(difficulty: difficulty);
+
+        expect(viewModel.state.remainingAttempts, 5);
+        expect(viewModel.state.difficulty.maxAttempts, 5);
+      }
     });
 
     test('guessing after completion is prevented', () {

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:number_guessing_game/models/game_state.dart';
 
 class ResultDialog extends StatelessWidget {
@@ -45,7 +45,7 @@ class ResultDialog extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              won ? 'You guessed it!' : 'So close!',
+              won ? 'You guessed it!' : 'Out of limit',
               style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                 fontWeight: FontWeight.w900,
                 color: Colors.white,
@@ -56,7 +56,8 @@ class ResultDialog extends StatelessWidget {
             Text(
               won
                   ? 'You found $secretNumber in $attemptsUsed attempts.'
-                  : 'The secret number was $secretNumber.',
+                  : 'You used all $attemptsUsed attempts. Try again! '
+                        'The secret number was $secretNumber.',
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.68),
                 height: 1.4,

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:number_guessing_game/viewmodels/game_view_model.dart';
 import 'package:number_guessing_game/widgets/attempts_indicator.dart';
 import 'package:number_guessing_game/widgets/difficulty_selector.dart';
